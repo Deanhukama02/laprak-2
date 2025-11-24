@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hitung Nilai</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; }
+  header { background: #0077cc; color: white; padding: 10px 20px; }
+  nav a { color: white; margin-right: 15px; text-decoration: none; font-weight: bold; }
+  nav a:hover { text-decoration: underline; }
+  .container { padding: 20px; max-width: 600px; margin: auto; }
+  label { display: block; margin-top: 10px; font-weight: bold; }
+  input, select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+  button { margin-top: 15px; background: #0077cc; color: white; border: none; padding: 10px; cursor: pointer; width: 100%; }
+  button:hover { background: #005fa3; }
+  .result { margin-top: 20px; font-weight: bold; }
+  @media (max-width: 400px) {
+    body { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html">Halaman Biodata</a>
+    <a href="nilai.html">Halaman Grade</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Hitung Nilai</h1>
+
+  <form id="nilaiForm">
+    <label for="mataKuliah">Pilih Mata Kuliah</label>
+    <select id="mataKuliah" required>
+      <option value="">-- Pilih Mata Kuliah --</option>
+      <option value="Matematika">Matematika</option>
+      <option value="Fisika">Fisika</option>
+      <option value="Pemrograman">Pemrograman</option>
+      <option value="Bahasa Inggris">Bahasa Inggris</option>
+    </select>
+
+    <label for="tugas">Nilai Tugas (20%)</label>
+    <input type="number" id="tugas" min="0" max="100" required />
+
+    <label for="kuis">Nilai Kuis (15%)</label>
+    <input type="number" id="kuis" min="0" max="100" required />
+
+    <label for="uts">Nilai UTS (25%)</label>
+    <input type="number" id="uts" min="0" max="100" required />
+
+    <label for="uas">Nilai UAS (35%)</label>
+    <input type="number" id="uas" min="0" max="100" required />
+
+    <label for="absensi">Nilai Absensi (5%)</label>
+    <input type="number" id="absensi" min="0" max="100" required />
+
+    <button type="submit">Hitung Nilai Akhir</button>
+  </form>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  const form = document.getElementById('nilaiForm');
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const tugas = parseFloat(document.getElementById('tugas').value);
+    const kuis = parseFloat(document.getElementById('kuis').value);
+    const uts = parseFloat(document.getElementById('uts').value);
+    const uas = parseFloat(document.getElementById('uas').value);
+    const absensi = parseFloat(document.getElementById('absensi').value);
+
+    const nilaiAkhir = tugas * 0.2 + kuis * 0.15 + uts * 0.25 + uas * 0.35 + absensi * 0.05;
+
+    let grade;
+    if (nilaiAkhir > 81) grade = "A";
+    else if (nilaiAkhir > 70) grade = "B";
+    else if (nilaiAkhir > 60) grade = "C";
+    else grade = "D";
+
+    const mataKuliah = document.getElementById('mataKuliah').value;
+    document.getElementById('result').innerHTML =
+      `Mata Kuliah: <strong>${mataKuliah}</strong><br>` +
+      `Nilai Akhir: <strong>${nilaiAkhir.toFixed(2)}</strong><br>` +
+      `Grade: <strong>${grade}</strong>`;
+  });
+</script>
+
+</body>
+</html>

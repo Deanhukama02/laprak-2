@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Biodata Diri</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; }
+  header { background: #0077cc; color: white; padding: 10px 20px; }
+  nav a { color: white; margin-right: 15px; text-decoration: none; font-weight: bold; }
+  nav a:hover { text-decoration: underline; }
+  .container { padding: 20px; max-width: 600px; margin: auto; }
+  img { max-width: 150px; border-radius: 50%; }
+  label { display: block; margin-top: 10px; font-weight: bold; }
+  input, select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+  button { margin-top: 15px; background: #0077cc; color: white; border: none; padding: 10px; cursor: pointer; width: 100%; }
+  button:hover { background: #005fa3; }
+  .profile-section { margin-top: 20px; }
+  ul.topik-bebas { padding-left: 20px; }
+  @media (max-width: 400px) {
+    body { padding: 10px; }
+    img { max-width: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html">Halaman Biodata</a>
+    <a href="nilai.html">Halaman Grade</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Biodata Diri</h1>
+
+  <img src="images/foto dean.jpg" alt="foto dean">
+
+  <div class="profile-section">
+    <p><strong>Nama Lengkap:</strong> <span id="displayName">Nama Anda</span></p>
+    <p><strong>NIM:</strong> <span id="displayNIM">12345678</span></p>
+    <p><strong>Program Studi:</strong> <span id="displayProdi">Teknologi Informasi</span></p>
+    <p><strong>Jenis Kelamin:</strong> <span id="displayGender">Laki-laki</span></p>
+    <p><strong>Hobi:</strong> <span id="displayHobi">Futsal</span></p>
+    <p><strong>Keahlian:</strong> <span id="displayKeahlian"></span></p>
+    <p><strong>Cita-Cita:</strong> <span id="displayCitaCita"></span></p>
+   
+  </div>
+
+  <h2>Update Biodata Diri</h2>
+  <form id="biodataForm">
+    <label for="name">Nama Lengkap</label>
+    <input type="text" id="name" required />
+
+    <label for="nim">NIM</label>
+    <input type="text" id="nim" required />
+
+    <label for="gender">Jenis Kelamin</label>
+    <select id="gender" required>
+      <option value="">Pilih Jenis Kelamin</option>
+      <option value="Laki-laki">Laki-laki</option>
+      <option value="Perempuan">Perempuan</option>
+    </select>
+
+    <label for="prodi">Program Studi</label>
+    <input type="text" id="prodi" required />
+
+    <label for="hobi">Hobi</label>
+    <input type="text" id="hobi" required />
+
+    <label for="keahlian">Keahlian</label>
+    <input type="text" id="keahlian" required />
+
+    <label for="citaCita">Cita-cita</label>
+    <input type="text" id="citaCita" required />
+
+    <button type="submit">Ubah Profil</button>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('biodataForm');
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    document.getElementById('displayName').textContent = document.getElementById('name').value;
+    document.getElementById('displayNIM').textContent = document.getElementById('nim').value;
+    document.getElementById('displayGender').textContent = document.getElementById('gender').value;
+    document.getElementById('displayProdi').textContent = document.getElementById('prodi').value;
+    document.getElementById('displayHobi').textContent = document.getElementById('hobi').value;
+    document.getElementById('displayKeahlian').textContent = document.getElementById('keahlian').value;
+    document.getElementById('displayCitaCita').textContent = document.getElementById('citaCita').value;
+  });
+</script>
+
+</body>
+</html>
